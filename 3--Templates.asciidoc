@@ -1,0 +1,110 @@
+*TEMPLATES*
+
+En nuestro proyecto de netbeans seguimos los siguientes pasos: 
+
+1- Abrimos el archivo __openerp__.py y donde pone name vemos si tiene puesto Academy, en caso contrario le damos ese nombre.
+
+2- En controllers.py comentamos el código anterior e introducimos el siguiente: 
+
+[source,python]
+----
+    @http.route('/academy/academy/', auth='public')
+    def index(self, **kw):
+        return http.request.render('academy.index', {
+            'teachers': ["Diana Padilla", "Jody Caroll", "Lester Vaughn"],
+        })
+----
+
+3- En templates.xml introducimos el siguiente código
+
+[source,python]
+----
+        <template id="index">
+            <title>Academy</title>
+            <t t-foreach="teachers" t-as="teacher">
+              <p><t t-esc="teacher"/></p>
+            </t>
+        </template>
+----
+
+4- Reiniciamos odoo y el módulo (algunas veces no es necesario) Recargamos la página, ahora debería aparecer los 3 nombres de profesores en vez del mensaje de “Hello, world”.
+
+5- Regresamos a nuestro archivo __init__.py e importamos models. 
+
+6- Abrimos el archivo models.py e insertamos el siguiente codigo: 
+
+[source,python]
+----
+from openerp import models, fields, api
+
+class Teachers(models.Model):
+    _name = 'academy.teachers'
+
+    name = fields.Char()
+----
+
+7- Ahora nos dirigimos a __openerp__.py y buscamos si existe alguna referencia a data, sustituimos el data que hay por el siguiente:
+
+[source,python]
+----
+    'data': [
+        'security/ir.model.access.csv',
+        'templates.xml',
+    ],
+----
+
+8- Abrimos la carpeta security y vamos al archivo ir.model.access.csv, en su interior insertamos:
+
+[source,python]
+----
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_academy_teachers,access_academy_teachers,model_academy_teachers,,1,0,0,0
+9- Nos dirigimos a demo.xml e insertamos el siguiente código de ejemplo:
+
+        <record id="padilla" model="academy.teachers">
+            <field name="name">Diana Padilla</field>
+        </record>
+        <record id="carroll" model="academy.teachers">
+            <field name="name">Jody Carroll</field>
+        </record>
+        <record id="vaughn" model="academy.teachers">
+            <field name="name">Lester Vaughn</field>
+        </record>
+----
+
+10- Regresamos al archivo controllers.py comentamos el codigo anterior e introducimos el siguiente:
+
+[source,python]
+----
+    @http.route('/academy/academy/', auth='public')
+    def index(self, **kw):
+        Teachers = http.request.env['academy.teachers']
+        return http.request.render('academy.index', {
+            'teachers': Teachers.search([])
+        })
+----
+
+11- Además nos dirigimos a templates.xml y cambiamos el codigo existente por el siguiente: 
+
+[source,python]
+----
+        <template id="index">
+            <title>Academy</title>
+            <t t-foreach="teachers" t-as="teacher">
+                <p><t t-esc="teacher.id"/> <t t-esc="teacher.name"/></p>
+            </t>
+        </template>
+----
+
+12- Reiniciamos odoo y si es necesario el módulo, una vez hecho esto renovamos la página y debería mostrarnos los nombres en un orden numérico. 
+
+13- Lo único que debemos hacer si queremos insertar más profesores es hacerlo en el punto 9 anterior. Siguiendo el esquema de los anteriores.
+
+
+*VISUALIZAMOS EL CONTENIDO DE LA BASE DE DATOS*
+
+Para visualizar si nuestra base de datos tiene insertado correctamente los datos anteriores (nombres de profesores) nos dirigimos a por medio de nuestor navegador a la direccion (192.168.56.101)
+
+1- Nos conectamos con el usuario Postgres y la contraseña castelao.
+
+2- Una vez conectados podemos ver las distintas bases que tenemos. La que nos interesa se llama prueba00, nos introducimos en ella y en su interior tendrá public. Pinchamos en public y la primera fila que sale es academy_teachers. Esa es la que nos interesa. Si le damos a examinar nos mostrará los 3 nombres de los profesores que tenemos almacenados. 

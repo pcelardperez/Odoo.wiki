@@ -1,0 +1,50 @@
+*VISTAS BÁSICAS*
+
+Las vistas definen como se verán los diferentes elementos dentro de un modelo. Cada tipo de vista representa un modo de visualización. (lista, grafico, cuadro...) A continuación veremos como crearlas y como relacionarlas entre si. 
+1- Nos dirigimos al archivo openacademy.xml situado en la carpeta views y añadimos el siguiente código, el cual declarará la nueva vista: 
+
+[source,python]
+----
+<record model="ir.ui.view" id="view_id">
+    <field name="name">view.name</field>
+    <field name="model">object_name</field>
+    <field name="priority" eval="16"/>
+    <field name="arch" type="xml">
+        <!-- view content: <form>, <tree>, <graph>, ... -->
+    </field>
+</record>
+----
+
+2- Para crear la vista en árbol añadimos el siguiente codigo en el interior del record creado en el paso anterior: 
+
+[source,python]
+----
+<tree string="Idea list">
+    <field name="name"/>
+    <field name="inventor_id"/>
+</tree>
+----
+
+3- Una vez creamos la lista, podemos añadir otra vista, que mostrará el nombre, y la descripción de un curso. Se utilizan las etiquetas <form>
+
+[source,python]
+----
+                <form string="Course Form">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                        </group>
+                    </sheet>
+                </form>
+----
+
+4- A continuación añadimos debajo el siguiente codigo, que nos permitirá buscar un curso de la lista por su nombre o por su descripción. Utilizamos las etiquetas <search>
+
+[source,python]
+----
+    <search>
+        <field name="name"/>
+        <field name="description"/>
+  </search>
+----

@@ -1,3 +1,5 @@
+[source,python]
+---
 << Building a Website >>
 
 1- Iniciamos la máquina virtual y nos conectamos mediante ssh a ella a traves de la consola con:
@@ -26,8 +28,7 @@ ssh root@192.168.56.101 y contraseña castelao
 
 12- Dentro de controllers.py pegamos el siguiente codigo: 
 
-[source,python]
-----
+
 # -*- coding: utf-8 -*-
 from openerp import http
 

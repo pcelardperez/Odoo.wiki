@@ -28,7 +28,7 @@ ssh root@192.168.56.101 y contraseña castelao
 12- Dentro de controllers.py pegamos el siguiente codigo: 
 
 [source,python]
----
+----
 # -*- coding: utf-8 -*-
 from openerp import http
 
@@ -39,7 +39,7 @@ class Academy(http.Controller):
 
 #     @http.route('/academy/academy/objects/', auth='public')
 #     def list(self, **kw):
----
+----
 
 13- Reiniciamos odoo y abrimos la siguiente pagina: http://192.168.56.101:8069/academy/academy 
 

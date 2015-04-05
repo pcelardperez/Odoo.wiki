@@ -1,0 +1,49 @@
+*RELACIONES ENTRE MODELOS*
+
+En muchas ocasiones es necesario relacionar diferentes modelos. En el ejemplo siguiente crearemos un modelo llamado sesiones, el cual se unirá con otros. 
+
+1- Lo primero que haremos será crear la clase Sessions  en el archivo python llamado models.py. Lo que deberemos hacer es añadir el siguiente codigo, que creará sesiones con nombre, fecha de inicio, duración y número de asientos. 
+
+[source,python]
+----
+class Session(models.Model):
+    _name = 'openacademy.session'
+
+    name = fields.Char(required=True)
+    start_date = fields.Date()
+    duration = fields.Float(digits=(6, 2), help="Duration in days")
+    seats = fields.Integer(string="Number of seats")
+----
+
+2- Ahora garantizamos el acceso a este modelo desde el openacademy.xml utilizando el siguiente código, se trata de un nuevo record, por lo que simplemente lo añadimos al mismo nivel que los creados anteriormente:
+
+[source,python]
+----
+	<record model="ir.ui.view" id="session_form_view">
+            <field name="name">session.form</field>
+            <field name="model">openacademy.session</field>
+            <field name="arch" type="xml">
+                <form string="Session Form">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="start_date"/>
+                            <field name="duration"/>
+                            <field name="seats"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="session_list_action">
+            <field name="name">Sessions</field>
+            <field name="res_model">openacademy.session</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="session_menu" name="Sessions"
+                  parent="openacademy_menu"
+                  action="session_list_action"/>
+----

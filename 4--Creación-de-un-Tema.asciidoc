@@ -179,8 +179,11 @@ span {
 
 @img-02: url("../img/img-girl.png");
 .dummy-girl { background-image: @img-02; }
+----
 20- Ahora introducimos un nuevo div:
 
+[source,python]
+----
 <div class="dummy-boy"></div>
 ----
 

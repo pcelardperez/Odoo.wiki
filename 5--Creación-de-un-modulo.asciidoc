@@ -190,6 +190,9 @@ access_openacademy_openacademy,openacademy.openacademy,model_openacademy_openaca
 ----
 
 10- Ahora tenemos que modificar en varias ocasiones el archivo models.py. Insertamos el siguiente codigo en su interior:
+
+[source,python]
+----
 from openerp import models, fields, api
 
 class Course(models.Model):
@@ -197,9 +200,12 @@ class Course(models.Model):
 
     name = fields.Char(string="Title", required=True)
     description = fields.Text()
-
+----
 
 11- A continuación nos dirigimos a demo.xml  e introducimos el siguiente codigo:
+
+[source,python]
+----
 <openerp>
     <data>
         <record model="openacademy.course" id="course0">
@@ -219,7 +225,12 @@ Can have multiple lines
         </record>
     </data>
 </openerp>
+----
+
 12- Debajo del ultimo record insertamos el siguiente codigo: 
+
+[source,python]
+----
 <record model="ir.actions.act_window" id="action_list_ideas">
     <field name="name">Ideas</field>
     <field name="res_model">idea.idea</field>
@@ -227,10 +238,19 @@ Can have multiple lines
 </record>
 <menuitem id="menu_ideas" parent="menu_root" name="Ideas" sequence="10"
           action="action_list_ideas"/>
+----
 
 13- En openacademy.py añadimos la siguiente linea en la sección de data:
+
+[source,python]
+----
 'views/openacademy.xml',
+----
+
 Debe quedar algo como lo siguiente:
+
+[source,python]
+----
     'data': [
         # 'security/ir.model.access.csv',
         'templates.xml',
@@ -238,10 +258,12 @@ Debe quedar algo como lo siguiente:
     ],
     # only loaded in demonstration mode
     'demo': [
-
-
+----
 
 14- Creamos una carpeta llamada views y en su interior un archivo llamado openacademy.py donde introducimos el siguiente codigo:  
+
+[source,python]
+----
 <?xml version="1.0" encoding="UTF-8"?>
 <openerp>
     <data>
@@ -277,5 +299,7 @@ Debe quedar algo como lo siguiente:
              It is not required when it is the same module -->
     </data>
 </openerp>
+----
+
 Con esto un usuario podrá ver el menu con una lista de diferentes cursos y será capaz de crear o modificarlos.
 

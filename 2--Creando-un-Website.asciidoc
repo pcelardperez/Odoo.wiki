@@ -1,1 +1,43 @@
-Welcome to the Odoo wiki!
+.<< Building a Website >>
+
+1- Iniciamos la máquina virtual y nos conectamos mediante ssh a ella a traves de la consola con:
+
+ssh root@192.168.56.101 y contraseña castelao
+
+2- Una vez nos conectamos nos cambiamos a usuario odoo (su – odoo)  y creamos un módulo básico con $ ./odoo.py scaffold Academy my-modules . El cual crea un arbol de directorios con un directorio llamado my-modules con el Academy dentro.
+
+3- Lanzamos el siguiente comando ( $ ./odoo.py --addons-path addons,my-modules ), el cual le indica a odoo que cargue los addons que estan en addons y my-modules. 
+
+4- En nuestro navegador vamos a la siguiente dirección (http://192.168.56.101:8069/web/database/manager#action=database_manager ) para conectarnos a Odoo. Donde vamos a crear una base de datos. 
+
+5- En esta dirección creamos una Dase de Datos con nombre prueba00  con datos de ejemplo en su interior maracando la casilla correspondiente. Además de esto seleccionamos un idioma y la contraseña para acceder a ella, que en este caso es castelao. 
+
+6- Una vez creada la base de datos aparecemos en nuestro backadmin donde podemos seleccionar los diferentes modulos o pluggins para instalar.  Hay que hacer unos pequeños ajustes en el usuario administrador. Para ello eleccionamos el usuario administrator y pulsamos el boton editar contraseña, y le damos como valor castelao. 
+
+7- Instalamos algún modulo para hacer pruebas, como por ejemplo la libreta de direcciones, o el módulo de almacén.
+
+8- Abrimos Netbeans ( al que anteriormente se le instalaron plugins para php y python), con un proyecto de tipo PHP. En este proyecto creamos una conexión a la máquina virtual de odoo vía sftp. Una vez establecemos esta conexión descargamos el arbol de directorios sincronizado en nuestor proyecto.  Buscamos la carpeta addons y en su interior academy. En su interior tendremos una carpeta llamada security y una serie de archivos python y xml.
+
+9- Debido a un problema con la máquina virtual creamos a mano algunos de los archivos no se copiaron correctamente, por lo que los completamos manualmente e hicimos un upload del proyecto. 
+
+10- Reiniciamos odoo (/etc/init.d/odoo restart) y volvemos a la página anterior y la actualizamos. Una vez hecho esto buscamos en el buscador el módulo academy y lo instalamos. 
+
+11- En nuestro proyecto de Netbeans y creamos un archivo python de nombre __init__.py donde importamos controllers.
+
+12- Dentro de controllers.py pegamos el siguiente codigo: 
++
++# -*- coding: utf-8 -*-
+from openerp import http
+
+class Academy(http.Controller):
+    @http.route('/academy/academy/', auth='public')
+    def index(self, **kw):
+        return "Hello, world"
+
+#     @http.route('/academy/academy/objects/', auth='public')
+#     def list(self, **kw):
+
+13- Reiniciamos odoo y abrimos la siguiente pagina: http://192.168.56.101:8069/academy/academy 
+
+En ella nos muestra el mensaje “Hello, world”
+

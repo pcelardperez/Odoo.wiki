@@ -1,0 +1,196 @@
+*CREACIÓN DE UN TEMA*
+
+Para la creación del tema debemos ejecutar el siguiente comando en nuestra consola:
+
+[source,python]
+----
+$ ./odoo.py scaffold -t theme "Dummy Theme" addons
+----
+
+Una vez lanzado el comando anterior se crea el árbol de directorios en nuestro servidor, pero por algun fallo es necesario crear a mano nosotros mismos los datos que faltan. 
+
+1- Creamos un nuevo archivo llamado pages.xml dentro de la carpeta views, en el que introducimos el siguiente codigo:
+
+[source,python]
+----
+<template id="website.hello" name="Homepage" page="True">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure oe_empty">
+        </div>
+    </t>
+</template>
+----
+Debemos tener en cuenta que en este caso el código está incompleto. El template debe ir encerrado dentro de <openerp><data></data><openerp>
+
+2- Abrimos el archivo __openerp__.py  y comentamos las lineas de options.xml y pages.xml
+
+3- Para comprobar que lo que estamos realizando funciona, vamos a insertar más código y así visualizar un par de líneas. Este código se inserta en pages.xml, debajo del código insertado anteriormente. 
+
+[source,python]
+----
+<template id="website.hello" name="Homepage" page="True">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure oe_empty">
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <h1>This is Your Content</h1>
+                        <p>Isn't amazing to edit everything inline?</p>
+                        <hr/>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </t>
+</template>
+----
+
+4- Para agregar un nuevo elemento en el menú debemos insertar el código siguiente en pages.xml
+
+[source,python]
+----
+<record id="hello_menu" model="website.menu">
+    <field name="name">Hello</field>
+    <field name="url">/page/hello</field>
+    <field name="parent_id" ref="website.main_menu"/>
+    <field name="sequence" type="int">20</field>
+</record>
+----
+
+5- A continuación en la carpeta static creamos una nueva carpeta de nombre style, y en su interior creamos un archivo llamado custom.less.  Hay que añadir que en Netbeans se puede generar este tipo de archivos, pero para trabajar con el se deben instalar una serie de gemas de linux, lo que hace que sea muy pesado acabar su instalación. En Windows no sabemos si ocurre lo mismo. El less es un recurso muy usado desde hace años ya que la compilación de documentos css se realiza más rapidamente, solo debemos declarar las variables en el less, y el solo al compilar traduce lo escrito a un css. Esto hace que la actualización del css sea tremendamente rápida. 
+Al igual que comentamos anteriormente, el less no funciona correctamente por lo que generamos manualmente un archivo custom.css  e insertamos el codigo css obtenido previamente al traducir desde una página web nuestro contenido less.  (convertidor less online en google)
+
+El siguiente codigo debería estar en el archivo custom.css
+
+[source,python]
+----
+h1 {
+    color: #215487;
+}
+span {
+    border: 2px solid black;
+    background-color: #eee;
+}
+----
+
+6- Abrimos nuevamente el archivo pages.xmln y copiamos a continuación el siguiente codigo:
+
+[source,python]
+----
+<template id="dummy_theme_asset" name="website assete for Dummy theme" inherit_id="website.theme">
+    <xpath expr="." position="inside">
+        <link rel="stylesheet" href="/dummy_theme/static/style/custom.css"/>
+    </xpath>
+</template>
+----
+
+7- Si reiniciamos odoo y refrescamos al página veremos que el fondo y las letras han cambiado. 
+
+8- Si usamos el inspeccionar elemento y buscamos wrapwrap en el código podremos ver el css insertado y realizar modificaciones en el viendo los cambios, estos cambios no son permanentes. En cuanto refresques la página esta volvera a su estado inicial.
+
+9- Agregamos una nueva sección en pages.xml:
+
+[source,python]
+----
+            <div class="col-md-6 bg-blue">
+                <h2>BLUE it!</h2>
+            </div>
+            <div class="col-md-6 bg-green">
+                <h2>GREEN THAT!</h2>
+            </div>
+----
+
+10- A continuación copiamos en nuestro less el siguiente codigo :
+
+[source,python]
+----
+@brand-primary: #1abc9c;
+@color-blue: #3498db;
+@color-green: #2ecc71;
+
+.bg-blue { background: @color-blue; }
+.bg-green { background: @color-green; }
+
+.h2 { color: white; }
+----
+
+11- Con esto conseguimos que el espacio que ocupan nuestras etiquetas tengan el color de fondo de sus respectivos nombres.
+
+12- Ahora vamos a crear un snippet, este está situado en el archivo snippets.xml,  esto se comprobará al intentar insertar un nuevo bloque. 
+
+13- Nos dirigimos a views  e introducimos el nuevo archivo snippets.xml
+
+14- En este nuevo archivo escribimos el siguiente codigo:
+
+[source,python]
+----
+<template id="snippets" inherit_id="website.snippets" name="Clean Theme snippets">
+  <xpath expr="//div[@id='snippet_structure']" position="inside">
+  </xpath>
+</template>
+----
+
+
+15- Dentro del codigo anterior creamos unnuevo div e insertamos en su interior:
+
+[source,python]
+----
+<xpath expr="//div[@id='snippet_structure']" position="inside">
+    <div>
+        <div class="oe_snippet_thumbnail">
+            <img class="oe_snippet_thumbnail_img" src="/theme_Dummy/static/img/blocks/block_title.png"/>
+            <span class="oe_snippet_thumbnail_title">SNIP IT!</span>
+        </div>
+  </div>
+</xpath>
+----
+
+16- Ahora ya podremos comprobar en nuestra web que el snippet se ha creado, para ello le damos a edit>insert block y ya podremos ver nuestro snippet. Pero no tiene ninguna imagen, por lo que en su interior introducimos 
+
+[source,python]
+----
+<section class="oe_snippet_body fw_categories">
+            <div class="container">
+                <div class="row">
+                </div>
+            </div>
+        </section>
+----
+
+17- Dentro de la carpeta static creamos otra llamada img y en su interior copiamos la imagen que queramos .
+
+18- Para que el snippet no esté vacío introducimos el siguiente codigo, que representará una nueva linea:
+
+[source,python]
+----
+<div class="col-md-12 text-center mt32 mb32">
+    <h2>A great Title</h2>
+    <h3 class="text-muted ">And a great subtitle too</h3>
+    <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. </p>
+</div>
+----
+
+ 19- Ahora vamos a introducir una imagen por medio del css. Para esto vamos al archivo less y copiamos el siguiente codigo. 
+
+[source,python]
+----
+@img-01: url("../img/img-boy.png");
+.dummy-boy { background-image: @img-01; }
+
+@img-02: url("../img/img-girl.png");
+.dummy-girl { background-image: @img-02; }
+20- Ahora introducimos un nuevo div:
+
+<div class="dummy-boy"></div>
+----
+
+21- Hemos de recordar que al estar el div vacio tenemos que darle un alto y un ancho para que se pueda ver la imagen de fondo. Esto lo hacemos asi:
+
+[source,python]
+----
+.dummy-boy {
+  height: 400px;
+  width: 400px;
+  background-image:url("../img/109815626.png");
+}
+----

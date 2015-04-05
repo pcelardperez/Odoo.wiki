@@ -170,7 +170,7 @@ span {
 </div>
 ----
 
- 19- Ahora vamos a introducir una imagen por medio del css. Para esto vamos al archivo less y copiamos el siguiente codigo. 
+19- Ahora vamos a introducir una imagen por medio del css. Para esto vamos al archivo less y copiamos el siguiente codigo. 
 
 [source,python]
 ----
@@ -180,6 +180,7 @@ span {
 @img-02: url("../img/img-girl.png");
 .dummy-girl { background-image: @img-02; }
 ----
+
 20- Ahora introducimos un nuevo div:
 
 [source,python]

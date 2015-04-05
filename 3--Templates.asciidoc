@@ -59,8 +59,12 @@ class Teachers(models.Model):
 ----
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_academy_teachers,access_academy_teachers,model_academy_teachers,,1,0,0,0
+----
+
 9- Nos dirigimos a demo.xml e insertamos el siguiente código de ejemplo:
 
+[source,python]
+----
         <record id="padilla" model="academy.teachers">
             <field name="name">Diana Padilla</field>
         </record>

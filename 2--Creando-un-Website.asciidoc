@@ -25,8 +25,8 @@ ssh root@192.168.56.101 y contraseña castelao
 11- En nuestro proyecto de Netbeans y creamos un archivo python de nombre __init__.py donde importamos controllers.
 
 12- Dentro de controllers.py pegamos el siguiente codigo: 
-+
-+# -*- coding: utf-8 -*-
+
+# -*- coding: utf-8 -*-
 from openerp import http
 
 class Academy(http.Controller):

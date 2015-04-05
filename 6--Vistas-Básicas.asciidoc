@@ -1,6 +1,7 @@
 *VISTAS BÁSICAS*
 
 Las vistas definen como se verán los diferentes elementos dentro de un modelo. Cada tipo de vista representa un modo de visualización. (lista, grafico, cuadro...) A continuación veremos como crearlas y como relacionarlas entre si. 
+
 1- Nos dirigimos al archivo openacademy.xml situado en la carpeta views y añadimos el siguiente código, el cual declarará la nueva vista: 
 
 [source,python]

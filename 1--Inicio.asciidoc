@@ -1,12 +1,12 @@
 Bienvenido a la Wiki dedicada a Odoo creada por Pedro Celard Pérez. 
 
 En las páginas que puede ver tiene diferente contenido, por lo tanto dirijase a cada una de ellas y simplemente siga los pasos. Las páginas son las siguientes: 
--Creación de Website
--Creación de un Template
--Creación de un Tema
--Creación de un Modulo
--Creación de Vistas Básicas
--Relación entre Modelos
+-Creación de Website  
+-Creación de un Template  
+-Creación de un Tema  
+-Creación de un Modulo  
+-Creación de Vistas Básicas  
+-Relación entre Modelos  
 
 En este caso utilizaremos una máquina virtual con Odoo y un sistema Debian de 64 Bits. A este podremos acceder a través de un navegador utilizando http://192.168.56.101:8069/ o a través de una consola mediante ssh root@192.168.56.101 y la contraseña que le hayamos puesto en la instalación, que en este caso es castelao.
 
